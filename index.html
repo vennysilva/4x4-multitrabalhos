@@ -6,121 +6,352 @@
 <meta name="robots" content="noindex,nofollow">
 <title>4x4 Multitrabalhos · Apresentação</title>
 <meta name="description" content="Engenharia, fabrico, manutenção e instalação. Apresentação da 4x4 Multitrabalhos, Setúbal.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0C110E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:title" content="4x4 Multitrabalhos · Apresentação">
+<meta property="og:description" content="Engenharia, fabrico, manutenção e instalação. Apresentação da 4x4 Multitrabalhos, Setúbal.">
+<meta property="og:url" content="https://vennysilva.github.io/4x4-multitrabalhos/">
+<meta property="og:image" content="https://vennysilva.github.io/4x4-multitrabalhos/img/partilha.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icone-32.png">
+<link rel="preload" href="fontes/archivo-condensada.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className+=' js'</script>
 <style>
-:root{--escuro:#0C110E;--escuro2:#18211B;--laranja:#F2711C;--verde:#8CC63F;--papel:#fff;--fundo:#F3F5F3;--linha:#D6DBD4;--texto:#1E2A22;--suave:#55625A}
+@font-face{font-family:"Archivo 4x4";src:url("fontes/archivo-condensada.woff2") format("woff2");font-weight:500 800;font-style:normal;font-display:swap}
+:root{--escuro:#0C110E;--escuro2:#111915;--laranja:#F26522;--laranja-esc:#AD4A0E;--verde:#8CC63F;--fundo:#EDF0EC;--linha:#C6CFC5;--texto:#152019;--suave:#46534A;--claro:#D7DFD8;--claro2:#A9B8AD;
+--titulo:"Archivo 4x4","Arial Narrow","Helvetica Neue",Arial,sans-serif;--corpo:Arial,"Helvetica Neue",Helvetica,"Liberation Sans",sans-serif;--g:clamp(16px,4vw,56px);--topo:96px;--fh:240px}
+@media (max-width:959px){:root{--topo:74px;--fh:176px}}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--fundo);color:var(--texto);font:400 17px/1.55 Barlow,"Segoe UI",Roboto,Arial,sans-serif}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--topo) + 16px)}
+html.visor-aberto{overflow:hidden}
+body{margin:0;background:var(--escuro);color:var(--texto);font:400 17px/1.55 var(--corpo);overflow-x:hidden}
+img{max-width:100%}
 a{color:inherit}
-.w{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
-header.topo{position:sticky;top:0;z-index:5;background:var(--escuro);color:#fff;border-bottom:3px solid var(--laranja)}
-header.topo .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
-header.topo img{height:40px;width:auto;display:block}
-.ouvir{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 14px;border:0;border-radius:2px;background:var(--laranja);color:#111;font:600 16px/1 Barlow,sans-serif;cursor:pointer}
-.ouvir:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.w{width:100%;max-width:1600px;margin-inline:auto;padding-left:max(var(--g),env(safe-area-inset-left));padding-right:max(var(--g),env(safe-area-inset-right))}
+.saltar{position:absolute;left:12px;top:-60px;z-index:50;background:#fff;color:var(--escuro);padding:12px 16px;font-weight:700}
+.saltar:focus{top:12px}
+:focus-visible{outline:3px solid var(--laranja);outline-offset:3px}
+
+/* cabeçalho */
+.topo{position:sticky;top:0;z-index:30;background:var(--escuro);color:#fff}
+.topo-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
+.marca{display:block;flex:none;line-height:0}
+.marca img{display:block;height:72px;width:auto}
+.barra{height:4px;background:var(--laranja)}
+.barra i{display:block;height:100%;width:0;background:var(--verde)}
+.ouvir{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 16px 0 14px;border:0;border-radius:2px;background:var(--laranja);color:var(--escuro);font:700 18px/1 var(--titulo);letter-spacing:.005em;word-spacing:.1em;cursor:pointer;flex:none}
+.ouvir:hover{background:#FF7a36}
+.ouvir:focus-visible{outline-color:var(--verde)}
 .ouvir svg{width:18px;height:18px;flex:none}
-.ouvir .pa{display:none}.ouvir[aria-pressed="true"] .pl{display:none}.ouvir[aria-pressed="true"] .pa{display:block}
-.ouvir small{font-weight:500;opacity:.75}
-.barra{height:3px;background:rgba(255,255,255,.12)}.barra i{display:block;height:100%;width:0;background:var(--verde)}
-.abre{background:var(--escuro);color:#fff;padding:clamp(28px,5vw,64px) 0 clamp(32px,5vw,56px)}
-.abre .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
-.abre h1{font:700 clamp(2.2rem,5.2vw,4.4rem)/.98 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.005em;margin:0 0 18px;text-wrap:balance}
+.ouvir .pa{display:none}
+.ouvir[aria-pressed="true"] .pl{display:none}
+.ouvir[aria-pressed="true"] .pa{display:block}
+.ouvir-t{display:grid;text-align:left}
+.ouvir-t>span{grid-area:1/1;visibility:hidden;white-space:nowrap}
+.ouvir[data-estado="ouvir"] [data-e="ouvir"],.ouvir[data-estado="pausa"] [data-e="pausa"],.ouvir[data-estado="continuar"] [data-e="continuar"],.ouvir[data-estado="outra"] [data-e="outra"]{visibility:visible}
+.ouvir-d{font-weight:600;padding-left:10px;border-left:1px solid rgba(12,17,14,.45);white-space:nowrap}
+@media (max-width:959px){.marca img{height:54px}.topo-in{padding-top:8px;padding-bottom:8px}}
+@media (max-width:599px){.ouvir-d{display:none}.ouvir{gap:8px;padding:0 12px 0 10px;font-size:17px}}
+@media (max-width:359px){.marca img{height:50px}.ouvir{font-size:16px;gap:7px;padding:0 10px 0 9px}.topo-in{gap:8px}}
+
+/* abertura */
+.abre{position:relative;background:var(--escuro);color:#fff;overflow:hidden}
+.abre-foto{margin:0;position:relative;overflow:hidden;background:#1B231D;aspect-ratio:16/10;clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 7vw))}
+.abre-foto img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:68% 36%;transform-origin:66% 28%;animation:kb 24s ease-in-out infinite alternate;will-change:transform}
+@keyframes kb{0%{transform:scale(1.02) translate3d(0,0,0)}100%{transform:scale(1.16) translate3d(-1.8%,1.4%,0)}}
+.legenda{position:absolute;right:0;bottom:0;margin:0;padding:8px 14px;max-width:min(100%,30em);background:rgba(9,13,10,.86);color:#E3E9E4;font:13px/1.35 var(--corpo)}
+.abre .legenda{top:auto;bottom:0;left:auto;right:0}
+.abre-in{position:relative;z-index:1}
+.abre-txt{padding:26px 0 34px}
+.abre h1{font:800 clamp(2.45rem,10.4vw,3.6rem)/.97 var(--titulo);letter-spacing:-.006em;word-spacing:.06em;margin:0 0 18px}
 .abre h1 em{font-style:normal;color:var(--verde)}
-.abre p{margin:0 0 22px;max-width:34em;color:#D9E0DA}
-.abre .linha{font:600 13px/1.4 Barlow,sans-serif;letter-spacing:.14em;color:#AFC0B3;margin-bottom:14px}
-.abre figure{margin:0}.abre figure img{width:100%;height:auto;display:block;box-shadow:0 18px 50px rgba(0,0,0,.45)}
-.factos{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 26px;padding:0;list-style:none}
-.factos li{font-size:15px;color:#D9E0DA}.factos b{display:block;font:700 1.6rem/1 "Barlow Condensed",sans-serif;color:#fff}
-main{padding:clamp(28px,4vw,56px) 0}
-main h2{font:700 clamp(1.6rem,3vw,2.3rem)/1.05 "Barlow Condensed",sans-serif;margin:0 0 6px}
-main .lead{margin:0 0 24px;color:var(--suave)}
-.pags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
-.pag{margin:0;background:var(--papel);border:1px solid var(--linha)}
-.pag img{display:block;width:100%;height:auto}
-.pag figcaption{padding:10px 14px;font-size:15px;border-top:1px solid var(--linha)}
-.pag figcaption span{font:700 15px/1 "Barlow Condensed",sans-serif;color:var(--laranja);margin-right:6px}
-.pag:first-child{grid-column:1/-1}
-.contacto{background:var(--escuro2);color:#fff;padding:clamp(32px,5vw,60px) 0}
-.contacto .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
-.contacto h2{font:700 clamp(1.7rem,3.4vw,2.6rem)/1 "Barlow Condensed",sans-serif;margin:0 0 12px}
-.contacto p{margin:0 0 12px;color:#D9E0DA;max-width:34em}
-.mail{font:600 clamp(1.2rem,2.4vw,1.5rem)/1.2 Barlow,sans-serif;color:#fff;user-select:all}
-.pdf{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #6E7C72;color:#fff;text-decoration:none;font-weight:600}
-.pdf:hover{border-color:var(--verde)}
-footer{background:var(--escuro);color:#AFC0B3;font-size:14px;padding:18px 0 calc(18px + env(safe-area-inset-bottom))}
-@media (max-width:820px){.abre .w,.contacto .w{grid-template-columns:1fr}.pags{grid-template-columns:1fr}header.topo img{height:32px}.ouvir small{display:none}}
+.abre h1 .p{display:inline-block}
+.abre p{margin:0 0 26px;color:var(--claro);max-width:31em;font-size:18px;line-height:1.55}
+.factos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 clamp(22px,3vw,48px)}
+.factos li{border-top:1px solid rgba(255,255,255,.22);padding-top:12px;color:var(--claro);font-size:15px;line-height:1.35}
+.factos b{display:block;font:800 clamp(1.8rem,2.5vw,2.35rem)/1.02 var(--titulo);color:var(--verde);margin-bottom:5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:599px){
+ .factos{grid-template-columns:minmax(0,1fr)}
+ .factos li{display:grid;grid-template-columns:8.4em minmax(0,1fr);align-items:baseline;gap:12px;padding:11px 0}
+ .factos li:last-child{border-bottom:1px solid rgba(255,255,255,.22)}
+ .factos b{margin:0;font-size:1.7rem}
+}
+@media (min-width:960px){
+ .abre{display:flex;align-items:center;min-height:clamp(560px,calc(100vh - var(--topo) - 130px),780px);min-height:clamp(560px,calc(100svh - var(--topo) - 130px),780px)}
+ .abre .legenda{top:auto;bottom:0;left:auto;right:0}
+ .abre-foto{position:absolute;top:0;right:0;bottom:0;width:54vw;aspect-ratio:auto;clip-path:polygon(clamp(56px,6.5vw,120px) 0,100% 0,100% 100%,0 100%)}
+ .abre-in{width:100%}
+ .abre-txt{max-width:min(660px,calc(46vw - var(--g) - 36px));padding:56px 0 64px}
+ .abre h1{font-size:clamp(3rem,4.9vw,5.1rem);margin-bottom:22px}
+}
+.js .abre h1 .p{animation:entra .95s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
+.js .abre-txt>p,.js .factos li{animation:entra .9s cubic-bezier(.2,.7,.2,1) var(--d,.45s) both}
+@keyframes entra{from{opacity:0;transform:translate3d(0,.6em,0)}to{opacity:1;transform:none}}
+
+/* faixa de fotografias */
+.faixa{background:var(--escuro);overflow:hidden;padding:12px 0 clamp(40px,5vw,72px)}
+.faixa-pista{display:flex;width:max-content;animation:faixa 90s linear infinite;will-change:transform}
+.faixa:hover .faixa-pista{animation-play-state:paused}
+.faixa-g{display:flex;flex:none}
+.ft{position:relative;flex:none;margin:0 12px 0 0;height:var(--fh);overflow:hidden;background:#1B231D}
+.ft img{display:block;height:100%;width:auto;max-width:none}
+.ft figcaption{position:absolute;left:0;bottom:0;max-width:100%;padding:6px 10px;background:rgba(9,13,10,.86);color:#E3E9E4;font:12.5px/1.35 var(--corpo)}
+@keyframes faixa{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+/* apresentação */
+.apres{background:var(--fundo);color:var(--texto);padding:clamp(48px,6vw,96px) 0 clamp(56px,7vw,104px)}
+.apres-cab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(24px,3vw,40px);padding-bottom:clamp(18px,2vw,26px);border-bottom:2px solid var(--texto)}
+h2{font:800 clamp(2.2rem,4.6vw,4rem)/.98 var(--titulo);letter-spacing:-.006em;word-spacing:.06em;margin:0}
+.lead{margin:0;color:var(--suave);font-size:18px;max-width:40em}
+.dica{margin:6px 0 0;color:var(--suave);font-size:15px}
+@media (max-width:767px){.apres-cab{grid-template-columns:minmax(0,1fr)}}
+.pags{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(18px,2vw,28px) clamp(12px,1.4vw,20px)}
+@media (max-width:1199px){.pags{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:899px){.pags{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:559px){.pags{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}}
+.pags li{min-width:0}
+.pags li:target .pag-img{outline:3px solid var(--laranja);outline-offset:3px}
+.pag{display:block;color:inherit;text-decoration:none;cursor:zoom-in}
+.pag-img{position:relative;display:block;background:#fff;border:1px solid var(--linha);overflow:hidden}
+.pag-img img{display:block;width:100%;height:auto;aspect-ratio:16/9;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pag-img::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--laranja);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.pag:hover .pag-img img,.pag:focus-visible .pag-img img{transform:scale(1.045)}
+.pag:hover .pag-img::after,.pag:focus-visible .pag-img::after{transform:scaleX(1)}
+.pag:focus-visible{outline:none}
+.pag:focus-visible .pag-img{outline:3px solid var(--laranja);outline-offset:3px}
+.pag-leg{display:flex;gap:8px;align-items:baseline;padding:9px 0 0;font:14.5px/1.3 var(--corpo);color:var(--texto)}
+.pag-leg b{flex:none;font:800 16px/1 var(--titulo);color:var(--laranja-esc);min-width:1.5em}
+.js .rv{opacity:0}
+.js .rv.visto{animation:sobe .75s cubic-bezier(.2,.7,.2,1) var(--d,0ms) both}
+@keyframes sobe{from{opacity:0;transform:translate3d(0,26px,0)}to{opacity:1;transform:none}}
+
+/* contacto */
+.contacto{position:relative;background:var(--escuro2);color:#fff;overflow:hidden}
+.contacto-foto{margin:0;position:relative;overflow:hidden;aspect-ratio:16/10;background:#1B231D;clip-path:polygon(0 0,100% 0,100% calc(100% - 7vw),0 100%)}
+.contacto-foto img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 40%;transform-origin:50% 40%;animation:kb2 30s ease-in-out infinite alternate}
+@keyframes kb2{from{transform:scale(1.02)}to{transform:scale(1.12) translate3d(1.2%,-1%,0)}}
+.contacto .legenda{bottom:auto;top:0;right:auto;left:0}
+.contacto-in{padding-top:clamp(28px,5vw,80px);padding-bottom:clamp(40px,5vw,80px)}
+.contacto h2{color:#fff;margin-bottom:16px}
+.contacto-txt>p{color:var(--claro);margin:0;max-width:34em}
+.contacto-txt>p.docs{margin-top:26px}
+address{font-style:normal;margin:28px 0 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.2)}
+address p{margin:0;color:var(--claro)}
+.nome{font:700 20px/1.3 var(--corpo);color:#fff!important}
+.mail{display:inline-flex;align-items:center;min-height:48px;margin:0 0 8px;padding:4px 0;font:800 clamp(1.9rem,3.4vw,2.7rem)/1.15 var(--titulo);color:#fff;text-decoration:underline;text-decoration-color:var(--laranja);text-decoration-thickness:3px;text-underline-offset:7px}
+.mail:hover{color:var(--verde)}
+.morada{font-size:16px;line-height:1.5}
+.nw{white-space:nowrap}
+.docs{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin:26px 0 0}
+.pdf{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border:2px solid var(--verde);color:#fff;text-decoration:none;font:700 18px/1.2 var(--titulo);word-spacing:.08em}
+.pdf:hover{background:var(--verde);color:var(--escuro)}
+.pdf-abrir{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:var(--verde);text-decoration-thickness:2px;text-underline-offset:5px}
+.pdf-abrir:hover{color:var(--verde)}
+@media (min-width:960px){
+ .contacto{display:flex;align-items:center;min-height:560px}
+ .contacto-foto{position:absolute;top:0;left:0;bottom:0;width:46vw;aspect-ratio:auto;clip-path:polygon(0 0,100% 0,calc(100% - clamp(56px,6.5vw,120px)) 100%,0 100%)}
+ .contacto .legenda{top:auto;bottom:0}
+ .contacto-in{width:100%;display:flex;justify-content:flex-end}
+ .contacto-txt{width:min(660px,calc(54vw - var(--g) - 36px))}
+}
+.rodape{background:var(--escuro);color:var(--claro2);font-size:14px;padding:20px 0 calc(20px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.08)}
+
+/* visor */
+.visor{position:fixed;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;padding:0;border:0;background:#090D0A;color:#fff;overflow:hidden}
+.visor[open]{display:grid;grid-template-rows:auto 3px minmax(0,1fr) auto;animation:abre-v .22s ease-out}
+@keyframes abre-v{from{opacity:0}to{opacity:1}}
+.visor::backdrop{background:#090D0A}
+.v-topo{display:flex;align-items:center;gap:12px;padding:6px max(8px,env(safe-area-inset-right)) 6px max(18px,env(safe-area-inset-left))}
+.v-tit{flex:1;min-width:0;margin:0;font:700 17px/1.3 var(--corpo);color:#fff}
+.v-tit b{font:800 21px/1 var(--titulo);color:var(--laranja);margin-right:10px}
+.v-fechar{flex:none;display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid rgba(255,255,255,.3);border-radius:2px;background:transparent;color:#fff;cursor:pointer}
+.v-fechar svg{width:20px;height:20px}
+.v-fechar:hover,.v-base button:not(:disabled):hover{border-color:var(--laranja);color:var(--laranja)}
+.v-prog{background:rgba(255,255,255,.12)}
+.v-prog i{display:block;height:100%;width:0;background:var(--laranja);transition:width .3s ease}
+.v-palco{min-height:0;min-width:0;display:grid;place-items:center;overflow:hidden;padding:clamp(8px,2vw,24px);touch-action:pan-y pinch-zoom;cursor:zoom-in;user-select:none;-webkit-user-select:none}
+.v-palco img{display:block;max-width:none;height:auto;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.1);-webkit-user-drag:none}
+.v-palco.amp{display:block;overflow:auto;padding:0;cursor:grab;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior:contain}
+.v-palco.amp.arrasta{cursor:grabbing}
+.v-palco.amp img{margin:0 auto}
+.v-palco img.entra-d{animation:v-d .3s cubic-bezier(.2,.7,.2,1)}
+.v-palco img.entra-e{animation:v-e .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes v-d{from{opacity:.15;transform:translate3d(40px,0,0)}to{opacity:1;transform:none}}
+@keyframes v-e{from{opacity:.15;transform:translate3d(-40px,0,0)}to{opacity:1;transform:none}}
+.v-base{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;padding:6px 12px calc(10px + env(safe-area-inset-bottom))}
+.v-dica{flex:0 0 100%;margin:0 0 2px;text-align:center;color:#C9D3CB;font:14px/1.4 var(--corpo)}
+.v-base button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:48px;padding:0 18px;border:1px solid rgba(255,255,255,.3);border-radius:2px;background:transparent;color:#fff;font:700 18px/1 var(--titulo);word-spacing:.08em;cursor:pointer}
+.v-base button svg{width:18px;height:18px;flex:none}
+.v-base button:disabled{opacity:.35;cursor:default}
+.v-base .v-amp{min-width:118px;border-color:var(--laranja)}
+@media (max-width:420px){.v-base{gap:8px}.v-base button{padding:0 12px;font-size:17px}.v-base .v-amp{min-width:104px}}
+@media (max-width:379px){#vant span,#vseg span{display:none}#vant,#vseg{min-width:60px;padding:0 16px}.v-base .v-amp{min-width:124px}}
+.visor[open]{grid-template-areas:"topo" "prog" "palco" "base"}
+.v-topo{grid-area:topo}.v-prog{grid-area:prog}.v-palco{grid-area:palco}.v-base{grid-area:base}
+@media (orientation:landscape) and (max-height:540px){
+ .visor[open]{grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto 3px minmax(0,1fr);grid-template-areas:"tit base fec" "prog prog prog" "palco palco palco"}
+ .v-topo{display:contents}
+ .v-tit{grid-area:tit;align-self:center;padding-left:max(16px,env(safe-area-inset-left));font-size:15px}
+ .v-tit b{font-size:19px}
+ .v-fechar{grid-area:fec;align-self:center;width:44px;height:44px;margin:6px max(8px,env(safe-area-inset-right)) 6px 8px}
+ .v-base{flex-wrap:nowrap;gap:8px;padding:6px 0 6px 8px}
+ .v-dica{display:none}
+ .v-base button{min-height:44px;padding:0 12px;font-size:16px}
+ .v-base .v-amp{min-width:96px}
+ .v-palco{padding:8px}
+}
 </style>
 </head>
 <body>
-<header class="topo"><div class="w"><img src="marca.png" alt="4x4 Multitrabalhos" width="360" height="180">
-<button class="ouvir" id="ouvir" type="button" aria-pressed="false" aria-controls="voz"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg><span>Ouvir o resumo</span> <small id="dur">· 1 min</small></button></div>
-<div class="barra" aria-hidden="true"><i id="prog"></i></div></header>
+<a class="saltar" href="#apresentacao">Saltar para a apresentação</a>
+<header class="topo"><div class="w topo-in">
+<a class="marca" href="#"><img src="img/marca-4x4.webp" width="466" height="216" alt="4x4 Multitrabalhos · multi…works!"></a>
+<button class="ouvir" id="ouvir" type="button" aria-pressed="false" aria-controls="voz" data-estado="ouvir"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg><span class="ouvir-t"><span data-e="ouvir">Ouvir o resumo</span><span data-e="pausa">Pausa</span><span data-e="continuar">Continuar a ouvir</span><span data-e="outra">Ouvir outra vez</span></span><span class="ouvir-d">1 min</span></button>
+</div><div class="barra" aria-hidden="true"><i id="prog"></i></div></header>
 <audio id="voz" src="narracao.mp3" preload="metadata"></audio>
-<section class="abre"><div class="w">
-<div>
-<h1>Engenharia, fabrico, manutenção e <em>instalação</em>.</h1>
-<p>Engenharia, oficina e obra numa só empresa. A mesma equipa acompanha cada trabalho, do levantamento técnico à montagem no local.</p>
-<ul class="factos"><li><b>20+</b>anos de atividade</li><li><b>Classe 4</b>alvará de obras públicas</li><li><b>PME Líder</b>IAPMEI, 2023</li></ul>
-</div>
-<figure><img src="img/02.webp" width="1467" height="825" alt="A equipa da 4x4 Multitrabalhos"></figure>
+<main>
+<section class="abre" aria-labelledby="titulo">
+<figure class="abre-foto"><img src="img/oficina-soldadura-1600.webp" srcset="img/oficina-soldadura-960.webp 960w, img/oficina-soldadura-1600.webp 1600w" sizes="(min-width: 960px) 54vw, 100vw" width="1600" height="900" alt="Soldador da 4x4, de máscara, a soldar uma estrutura de vigas de aço na oficina" fetchpriority="high" decoding="async"><figcaption class="legenda">Lisnave — fabrico de estruturas metálicas para cais.</figcaption></figure>
+<div class="w abre-in"><div class="abre-txt">
+<h1 id="titulo"><span class="p" style="--d:.05s">Engenharia,</span> <span class="p" style="--d:.14s">fabrico,</span> <span class="p" style="--d:.23s">manutenção</span> <span class="p" style="--d:.3s">e</span> <span class="p" style="--d:.38s"><em>instalação</em>.</span></h1>
+<p style="--d:.5s">Engenharia, oficina e obra numa só empresa. A mesma equipa acompanha cada trabalho, do levantamento técnico à montagem no local.</p>
+<ul class="factos"><li style="--d:.62s"><b data-conta="20" data-suf="+">20+</b>anos de atividade</li><li style="--d:.72s"><b>Classe 4</b>alvará de obras públicas</li><li style="--d:.82s"><b>PME Líder</b>IAPMEI, 2023</li></ul>
+</div></div>
+</section>
+<section class="faixa" aria-label="Trabalhos da 4x4 em fotografia"><div class="faixa-pista"><div class="faixa-g"><figure class="ft"><img src="img/faixa/01-medicao.webp" width="384" height="480" alt="Técnico a medir uma peça com um braço de medição FARO, na oficina" decoding="async"><figcaption>Medição de uma peça com braço FARO</figcaption></figure><figure class="ft"><img src="img/faixa/02-corte-laser.webp" width="720" height="480" alt="Máquina de corte laser Prima Power Platino a cortar chapa" decoding="async"><figcaption>Corte laser — Prima Power Platino</figcaption></figure><figure class="ft"><img src="img/faixa/04-vidro.webp" width="720" height="480" alt="Peças circulares de vidro cortadas por jato de água" decoding="async"><figcaption>Carl Zeiss — peças de vidro cortadas por jato de água</figcaption></figure><figure class="ft"><img src="img/faixa/05-tanque.webp" width="384" height="480" alt="Tanque metálico de grande dimensão em fabrico, ao ar livre" decoding="async"><figcaption>Refinaria de Sines — tanque de 100 000 L em fabrico</figcaption></figure><figure class="ft"><img src="img/faixa/06-lancha.webp" width="720" height="480" alt="Lancha de desembarque a navegar, com tripulação a bordo" decoding="async"><figcaption>Lancha de desembarque para a Marinha Portuguesa</figcaption></figure><figure class="ft"><img src="img/faixa/03-jato-de-agua.webp" width="720" height="480" alt="Cabeça de corte por jato de água sobre uma chapa metálica" decoding="async"><figcaption>Corte por jato de água</figcaption></figure><figure class="ft"><img src="img/faixa/07-estadio.webp" width="384" height="480" alt="Estrutura metálica vermelha por cima das bancadas de um estádio" decoding="async"><figcaption>Estádio do Benfica — pintura de estrutura</figcaption></figure><figure class="ft"><img src="img/faixa/08-maat.webp" width="720" height="480" alt="Letras volumétricas brancas do MAAT montadas num relvado, em Lisboa" decoding="async"><figcaption>Lindo Serviço — letras no MAAT, Lisboa</figcaption></figure><figure class="ft"><img src="img/faixa/09-altice.webp" width="720" height="480" alt="Stand da Altice Labs numa feira internacional, com visitantes" decoding="async"><figcaption>Stand Altice Labs na NetworkX, Paris, 2023</figcaption></figure><figure class="ft"><img src="img/faixa/10-torre-de-vigia.webp" width="720" height="480" alt="Torre de vigia vermelha e boia salva-vidas numa praia" decoding="async"><figcaption>Fundação Vodafone — torres de vigia</figcaption></figure><figure class="ft"><img src="img/faixa/11-fonte-genesis.webp" width="720" height="480" alt="Escultura colorida iluminada à noite, com repuxos de água" decoding="async"><figcaption>Fonte Génesis — Setúbal</figcaption></figure></div><div class="faixa-g" aria-hidden="true"><figure class="ft"><img src="img/faixa/01-medicao.webp" width="384" height="480" alt="Técnico a medir uma peça com um braço de medição FARO, na oficina" decoding="async"><figcaption>Medição de uma peça com braço FARO</figcaption></figure><figure class="ft"><img src="img/faixa/02-corte-laser.webp" width="720" height="480" alt="Máquina de corte laser Prima Power Platino a cortar chapa" decoding="async"><figcaption>Corte laser — Prima Power Platino</figcaption></figure><figure class="ft"><img src="img/faixa/04-vidro.webp" width="720" height="480" alt="Peças circulares de vidro cortadas por jato de água" decoding="async"><figcaption>Carl Zeiss — peças de vidro cortadas por jato de água</figcaption></figure><figure class="ft"><img src="img/faixa/05-tanque.webp" width="384" height="480" alt="Tanque metálico de grande dimensão em fabrico, ao ar livre" decoding="async"><figcaption>Refinaria de Sines — tanque de 100 000 L em fabrico</figcaption></figure><figure class="ft"><img src="img/faixa/06-lancha.webp" width="720" height="480" alt="Lancha de desembarque a navegar, com tripulação a bordo" decoding="async"><figcaption>Lancha de desembarque para a Marinha Portuguesa</figcaption></figure><figure class="ft"><img src="img/faixa/03-jato-de-agua.webp" width="720" height="480" alt="Cabeça de corte por jato de água sobre uma chapa metálica" decoding="async"><figcaption>Corte por jato de água</figcaption></figure><figure class="ft"><img src="img/faixa/07-estadio.webp" width="384" height="480" alt="Estrutura metálica vermelha por cima das bancadas de um estádio" decoding="async"><figcaption>Estádio do Benfica — pintura de estrutura</figcaption></figure><figure class="ft"><img src="img/faixa/08-maat.webp" width="720" height="480" alt="Letras volumétricas brancas do MAAT montadas num relvado, em Lisboa" decoding="async"><figcaption>Lindo Serviço — letras no MAAT, Lisboa</figcaption></figure><figure class="ft"><img src="img/faixa/09-altice.webp" width="720" height="480" alt="Stand da Altice Labs numa feira internacional, com visitantes" decoding="async"><figcaption>Stand Altice Labs na NetworkX, Paris, 2023</figcaption></figure><figure class="ft"><img src="img/faixa/10-torre-de-vigia.webp" width="720" height="480" alt="Torre de vigia vermelha e boia salva-vidas numa praia" decoding="async"><figcaption>Fundação Vodafone — torres de vigia</figcaption></figure><figure class="ft"><img src="img/faixa/11-fonte-genesis.webp" width="720" height="480" alt="Escultura colorida iluminada à noite, com repuxos de água" decoding="async"><figcaption>Fonte Génesis — Setúbal</figcaption></figure></div></div></section>
+<section class="apres" id="apresentacao" aria-labelledby="t-apres"><div class="w">
+<div class="apres-cab rv"><h2 id="t-apres">A apresentação</h2><div><p class="lead">32 páginas, das capacidades da oficina aos projetos. Pode também descarregar o PDF no fim da página.</p><p class="dica">Abra qualquer página para a ver em grande.</p></div></div>
+<ol class="pags">
+<li id="p02"><a class="pag rv" href="img/02.webp" data-i="0" data-n="02" data-t="A empresa" aria-label="Abrir em grande a página 2: A empresa"><span class="pag-img"><img src="img/mini/02.webp" width="480" height="270" alt="Página 2 de 32: A empresa" loading="lazy" decoding="async"></span><span class="pag-leg"><b>02</b><span>A empresa</span></span></a></li>
+<li id="p03"><a class="pag rv" href="img/03.webp" data-i="1" data-n="03" data-t="Índice" aria-label="Abrir em grande a página 3: Índice"><span class="pag-img"><img src="img/mini/03.webp" width="480" height="270" alt="Página 3 de 32: Índice" loading="lazy" decoding="async"></span><span class="pag-leg"><b>03</b><span>Índice</span></span></a></li>
+<li id="p04"><a class="pag rv" href="img/04.webp" data-i="2" data-n="04" data-t="Como trabalhamos" aria-label="Abrir em grande a página 4: Como trabalhamos"><span class="pag-img"><img src="img/mini/04.webp" width="480" height="270" alt="Página 4 de 32: Como trabalhamos" loading="lazy" decoding="async"></span><span class="pag-leg"><b>04</b><span>Como trabalhamos</span></span></a></li>
+<li id="p05"><a class="pag rv" href="img/05.webp" data-i="3" data-n="05" data-t="Engenharia e prototipagem" aria-label="Abrir em grande a página 5: Engenharia e prototipagem"><span class="pag-img"><img src="img/mini/05.webp" width="480" height="270" alt="Página 5 de 32: Engenharia e prototipagem" loading="lazy" decoding="async"></span><span class="pag-leg"><b>05</b><span>Engenharia e prototipagem</span></span></a></li>
+<li id="p06"><a class="pag rv" href="img/06.webp" data-i="4" data-n="06" data-t="Corte laser e jato de água" aria-label="Abrir em grande a página 6: Corte laser e jato de água"><span class="pag-img"><img src="img/mini/06.webp" width="480" height="270" alt="Página 6 de 32: Corte laser e jato de água" loading="lazy" decoding="async"></span><span class="pag-leg"><b>06</b><span>Corte laser e jato de água</span></span></a></li>
+<li id="p07"><a class="pag rv" href="img/07.webp" data-i="5" data-n="07" data-t="Conformação e soldadura" aria-label="Abrir em grande a página 7: Conformação e soldadura"><span class="pag-img"><img src="img/mini/07.webp" width="480" height="270" alt="Página 7 de 32: Conformação e soldadura" loading="lazy" decoding="async"></span><span class="pag-leg"><b>07</b><span>Conformação e soldadura</span></span></a></li>
+<li id="p08"><a class="pag rv" href="img/08.webp" data-i="6" data-n="08" data-t="Acabamento de superfícies" aria-label="Abrir em grande a página 8: Acabamento de superfícies"><span class="pag-img"><img src="img/mini/08.webp" width="480" height="270" alt="Página 8 de 32: Acabamento de superfícies" loading="lazy" decoding="async"></span><span class="pag-leg"><b>08</b><span>Acabamento de superfícies</span></span></a></li>
+<li id="p09"><a class="pag rv" href="img/09.webp" data-i="7" data-n="09" data-t="Parque de equipamentos" aria-label="Abrir em grande a página 9: Parque de equipamentos"><span class="pag-img"><img src="img/mini/09.webp" width="480" height="270" alt="Página 9 de 32: Parque de equipamentos" loading="lazy" decoding="async"></span><span class="pag-leg"><b>09</b><span>Parque de equipamentos</span></span></a></li>
+<li id="p10"><a class="pag rv" href="img/10.webp" data-i="8" data-n="10" data-t="Manutenção industrial" aria-label="Abrir em grande a página 10: Manutenção industrial"><span class="pag-img"><img src="img/mini/10.webp" width="480" height="270" alt="Página 10 de 32: Manutenção industrial" loading="lazy" decoding="async"></span><span class="pag-leg"><b>10</b><span>Manutenção industrial</span></span></a></li>
+<li id="p11"><a class="pag rv" href="img/11.webp" data-i="9" data-n="11" data-t="Eletricidade e redes" aria-label="Abrir em grande a página 11: Eletricidade e redes"><span class="pag-img"><img src="img/mini/11.webp" width="480" height="270" alt="Página 11 de 32: Eletricidade e redes" loading="lazy" decoding="async"></span><span class="pag-leg"><b>11</b><span>Eletricidade e redes</span></span></a></li>
+<li id="p12"><a class="pag rv" href="img/12.webp" data-i="10" data-n="12" data-t="Construção e climatização" aria-label="Abrir em grande a página 12: Construção e climatização"><span class="pag-img"><img src="img/mini/12.webp" width="480" height="270" alt="Página 12 de 32: Construção e climatização" loading="lazy" decoding="async"></span><span class="pag-leg"><b>12</b><span>Construção e climatização</span></span></a></li>
+<li id="p13"><a class="pag rv" href="img/13.webp" data-i="11" data-n="13" data-t="Carpintaria e interiores" aria-label="Abrir em grande a página 13: Carpintaria e interiores"><span class="pag-img"><img src="img/mini/13.webp" width="480" height="270" alt="Página 13 de 32: Carpintaria e interiores" loading="lazy" decoding="async"></span><span class="pag-leg"><b>13</b><span>Carpintaria e interiores</span></span></a></li>
+<li id="p14"><a class="pag rv" href="img/14.webp" data-i="12" data-n="14" data-t="Stands e eventos" aria-label="Abrir em grande a página 14: Stands e eventos"><span class="pag-img"><img src="img/mini/14.webp" width="480" height="270" alt="Página 14 de 32: Stands e eventos" loading="lazy" decoding="async"></span><span class="pag-leg"><b>14</b><span>Stands e eventos</span></span></a></li>
+<li id="p15"><a class="pag rv" href="img/15.webp" data-i="13" data-n="15" data-t="Sinalética e espaço público" aria-label="Abrir em grande a página 15: Sinalética e espaço público"><span class="pag-img"><img src="img/mini/15.webp" width="480" height="270" alt="Página 15 de 32: Sinalética e espaço público" loading="lazy" decoding="async"></span><span class="pag-leg"><b>15</b><span>Sinalética e espaço público</span></span></a></li>
+<li id="p16"><a class="pag rv" href="img/16.webp" data-i="14" data-n="16" data-t="Modular e transportável" aria-label="Abrir em grande a página 16: Modular e transportável"><span class="pag-img"><img src="img/mini/16.webp" width="480" height="270" alt="Página 16 de 32: Modular e transportável" loading="lazy" decoding="async"></span><span class="pag-leg"><b>16</b><span>Modular e transportável</span></span></a></li>
+<li id="p17"><a class="pag rv" href="img/17.webp" data-i="15" data-n="17" data-t="LAUAK — corte de precisão" aria-label="Abrir em grande a página 17: LAUAK — corte de precisão"><span class="pag-img"><img src="img/mini/17.webp" width="480" height="270" alt="Página 17 de 32: LAUAK — corte de precisão" loading="lazy" decoding="async"></span><span class="pag-leg"><b>17</b><span>LAUAK — corte de precisão</span></span></a></li>
+<li id="p18"><a class="pag rv" href="img/18.webp" data-i="16" data-n="18" data-t="Lisnave — cais e picadeiros" aria-label="Abrir em grande a página 18: Lisnave — cais e picadeiros"><span class="pag-img"><img src="img/mini/18.webp" width="480" height="270" alt="Página 18 de 32: Lisnave — cais e picadeiros" loading="lazy" decoding="async"></span><span class="pag-leg"><b>18</b><span>Lisnave — cais e picadeiros</span></span></a></li>
+<li id="p19"><a class="pag rv" href="img/19.webp" data-i="17" data-n="19" data-t="Setor naval — fragata" aria-label="Abrir em grande a página 19: Setor naval — fragata"><span class="pag-img"><img src="img/mini/19.webp" width="480" height="270" alt="Página 19 de 32: Setor naval — fragata" loading="lazy" decoding="async"></span><span class="pag-leg"><b>19</b><span>Setor naval — fragata</span></span></a></li>
+<li id="p20"><a class="pag rv" href="img/20.webp" data-i="18" data-n="20" data-t="Setor naval — lancha de desembarque" aria-label="Abrir em grande a página 20: Setor naval — lancha de desembarque"><span class="pag-img"><img src="img/mini/20.webp" width="480" height="270" alt="Página 20 de 32: Setor naval — lancha de desembarque" loading="lazy" decoding="async"></span><span class="pag-leg"><b>20</b><span>Setor naval — lancha de desembarque</span></span></a></li>
+<li id="p21"><a class="pag rv" href="img/21.webp" data-i="19" data-n="21" data-t="Estádio do Benfica" aria-label="Abrir em grande a página 21: Estádio do Benfica"><span class="pag-img"><img src="img/mini/21.webp" width="480" height="270" alt="Página 21 de 32: Estádio do Benfica" loading="lazy" decoding="async"></span><span class="pag-leg"><b>21</b><span>Estádio do Benfica</span></span></a></li>
+<li id="p22"><a class="pag rv" href="img/22.webp" data-i="20" data-n="22" data-t="Edifícios Fidelidade e Infinity" aria-label="Abrir em grande a página 22: Edifícios Fidelidade e Infinity"><span class="pag-img"><img src="img/mini/22.webp" width="480" height="270" alt="Página 22 de 32: Edifícios Fidelidade e Infinity" loading="lazy" decoding="async"></span><span class="pag-leg"><b>22</b><span>Edifícios Fidelidade e Infinity</span></span></a></li>
+<li id="p23"><a class="pag rv" href="img/23.webp" data-i="21" data-n="23" data-t="Ajitama Ramen Bistro" aria-label="Abrir em grande a página 23: Ajitama Ramen Bistro"><span class="pag-img"><img src="img/mini/23.webp" width="480" height="270" alt="Página 23 de 32: Ajitama Ramen Bistro" loading="lazy" decoding="async"></span><span class="pag-leg"><b>23</b><span>Ajitama Ramen Bistro</span></span></a></li>
+<li id="p24"><a class="pag rv" href="img/24.webp" data-i="22" data-n="24" data-t="Altice Labs — Paris" aria-label="Abrir em grande a página 24: Altice Labs — Paris"><span class="pag-img"><img src="img/mini/24.webp" width="480" height="270" alt="Página 24 de 32: Altice Labs — Paris" loading="lazy" decoding="async"></span><span class="pag-leg"><b>24</b><span>Altice Labs — Paris</span></span></a></li>
+<li id="p25"><a class="pag rv" href="img/25.webp" data-i="23" data-n="25" data-t="Sapo — Rock in Rio" aria-label="Abrir em grande a página 25: Sapo — Rock in Rio"><span class="pag-img"><img src="img/mini/25.webp" width="480" height="270" alt="Página 25 de 32: Sapo — Rock in Rio" loading="lazy" decoding="async"></span><span class="pag-leg"><b>25</b><span>Sapo — Rock in Rio</span></span></a></li>
+<li id="p26"><a class="pag rv" href="img/26.webp" data-i="24" data-n="26" data-t="Fonte Génesis — Setúbal" aria-label="Abrir em grande a página 26: Fonte Génesis — Setúbal"><span class="pag-img"><img src="img/mini/26.webp" width="480" height="270" alt="Página 26 de 32: Fonte Génesis — Setúbal" loading="lazy" decoding="async"></span><span class="pag-leg"><b>26</b><span>Fonte Génesis — Setúbal</span></span></a></li>
+<li id="p27"><a class="pag rv" href="img/27.webp" data-i="25" data-n="27" data-t="Fundação Vodafone" aria-label="Abrir em grande a página 27: Fundação Vodafone"><span class="pag-img"><img src="img/mini/27.webp" width="480" height="270" alt="Página 27 de 32: Fundação Vodafone" loading="lazy" decoding="async"></span><span class="pag-leg"><b>27</b><span>Fundação Vodafone</span></span></a></li>
+<li id="p28"><a class="pag rv" href="img/28.webp" data-i="26" data-n="28" data-t="Vimana — Eslovénia" aria-label="Abrir em grande a página 28: Vimana — Eslovénia"><span class="pag-img"><img src="img/mini/28.webp" width="480" height="270" alt="Página 28 de 32: Vimana — Eslovénia" loading="lazy" decoding="async"></span><span class="pag-leg"><b>28</b><span>Vimana — Eslovénia</span></span></a></li>
+<li id="p29"><a class="pag rv" href="img/29.webp" data-i="27" data-n="29" data-t="Mais trabalhos" aria-label="Abrir em grande a página 29: Mais trabalhos"><span class="pag-img"><img src="img/mini/29.webp" width="480" height="270" alt="Página 29 de 32: Mais trabalhos" loading="lazy" decoding="async"></span><span class="pag-leg"><b>29</b><span>Mais trabalhos</span></span></a></li>
+<li id="p30"><a class="pag rv" href="img/30.webp" data-i="28" data-n="30" data-t="Referências" aria-label="Abrir em grande a página 30: Referências"><span class="pag-img"><img src="img/mini/30.webp" width="480" height="270" alt="Página 30 de 32: Referências" loading="lazy" decoding="async"></span><span class="pag-leg"><b>30</b><span>Referências</span></span></a></li>
+<li id="p31"><a class="pag rv" href="img/31.webp" data-i="29" data-n="31" data-t="Habilitações e credenciais" aria-label="Abrir em grande a página 31: Habilitações e credenciais"><span class="pag-img"><img src="img/mini/31.webp" width="480" height="270" alt="Página 31 de 32: Habilitações e credenciais" loading="lazy" decoding="async"></span><span class="pag-leg"><b>31</b><span>Habilitações e credenciais</span></span></a></li>
+</ol>
 </div></section>
-<main><div class="w">
-<h2>A apresentação</h2>
-<p class="lead">32 páginas, das capacidades da oficina aos projetos. Pode também descarregar o PDF no fim da página.</p>
-<div class="pags">
-    <figure class="pag" id="p01"><img src="img/01.webp" width="1467" height="825" alt="Página 1 de 32: Engenharia, fabrico, manutenção e instalação" decoding="async"><figcaption><span>01</span> Engenharia, fabrico, manutenção e instalação</figcaption></figure>
-    <figure class="pag" id="p02"><img src="img/02.webp" width="1467" height="825" alt="Página 2 de 32: A empresa" decoding="async"><figcaption><span>02</span> A empresa</figcaption></figure>
-    <figure class="pag" id="p03"><img src="img/03.webp" width="1467" height="825" alt="Página 3 de 32: Índice" loading="lazy" decoding="async"><figcaption><span>03</span> Índice</figcaption></figure>
-    <figure class="pag" id="p04"><img src="img/04.webp" width="1467" height="825" alt="Página 4 de 32: Como trabalhamos" loading="lazy" decoding="async"><figcaption><span>04</span> Como trabalhamos</figcaption></figure>
-    <figure class="pag" id="p05"><img src="img/05.webp" width="1467" height="825" alt="Página 5 de 32: Engenharia e prototipagem" loading="lazy" decoding="async"><figcaption><span>05</span> Engenharia e prototipagem</figcaption></figure>
-    <figure class="pag" id="p06"><img src="img/06.webp" width="1467" height="825" alt="Página 6 de 32: Corte laser e jato de água" loading="lazy" decoding="async"><figcaption><span>06</span> Corte laser e jato de água</figcaption></figure>
-    <figure class="pag" id="p07"><img src="img/07.webp" width="1467" height="825" alt="Página 7 de 32: Conformação e soldadura" loading="lazy" decoding="async"><figcaption><span>07</span> Conformação e soldadura</figcaption></figure>
-    <figure class="pag" id="p08"><img src="img/08.webp" width="1467" height="825" alt="Página 8 de 32: Acabamento de superfícies" loading="lazy" decoding="async"><figcaption><span>08</span> Acabamento de superfícies</figcaption></figure>
-    <figure class="pag" id="p09"><img src="img/09.webp" width="1467" height="825" alt="Página 9 de 32: Parque de equipamentos" loading="lazy" decoding="async"><figcaption><span>09</span> Parque de equipamentos</figcaption></figure>
-    <figure class="pag" id="p10"><img src="img/10.webp" width="1467" height="825" alt="Página 10 de 32: Manutenção industrial" loading="lazy" decoding="async"><figcaption><span>10</span> Manutenção industrial</figcaption></figure>
-    <figure class="pag" id="p11"><img src="img/11.webp" width="1467" height="825" alt="Página 11 de 32: Eletricidade e redes" loading="lazy" decoding="async"><figcaption><span>11</span> Eletricidade e redes</figcaption></figure>
-    <figure class="pag" id="p12"><img src="img/12.webp" width="1467" height="825" alt="Página 12 de 32: Construção e climatização" loading="lazy" decoding="async"><figcaption><span>12</span> Construção e climatização</figcaption></figure>
-    <figure class="pag" id="p13"><img src="img/13.webp" width="1467" height="825" alt="Página 13 de 32: Carpintaria e interiores" loading="lazy" decoding="async"><figcaption><span>13</span> Carpintaria e interiores</figcaption></figure>
-    <figure class="pag" id="p14"><img src="img/14.webp" width="1467" height="825" alt="Página 14 de 32: Stands e eventos" loading="lazy" decoding="async"><figcaption><span>14</span> Stands e eventos</figcaption></figure>
-    <figure class="pag" id="p15"><img src="img/15.webp" width="1467" height="825" alt="Página 15 de 32: Sinalética e espaço público" loading="lazy" decoding="async"><figcaption><span>15</span> Sinalética e espaço público</figcaption></figure>
-    <figure class="pag" id="p16"><img src="img/16.webp" width="1467" height="825" alt="Página 16 de 32: Modular e transportável" loading="lazy" decoding="async"><figcaption><span>16</span> Modular e transportável</figcaption></figure>
-    <figure class="pag" id="p17"><img src="img/17.webp" width="1467" height="825" alt="Página 17 de 32: LAUAK — corte de precisão" loading="lazy" decoding="async"><figcaption><span>17</span> LAUAK — corte de precisão</figcaption></figure>
-    <figure class="pag" id="p18"><img src="img/18.webp" width="1467" height="825" alt="Página 18 de 32: Lisnave — cais e picadeiros" loading="lazy" decoding="async"><figcaption><span>18</span> Lisnave — cais e picadeiros</figcaption></figure>
-    <figure class="pag" id="p19"><img src="img/19.webp" width="1467" height="825" alt="Página 19 de 32: Setor naval — fragata" loading="lazy" decoding="async"><figcaption><span>19</span> Setor naval — fragata</figcaption></figure>
-    <figure class="pag" id="p20"><img src="img/20.webp" width="1467" height="825" alt="Página 20 de 32: Setor naval — lancha de desembarque" loading="lazy" decoding="async"><figcaption><span>20</span> Setor naval — lancha de desembarque</figcaption></figure>
-    <figure class="pag" id="p21"><img src="img/21.webp" width="1467" height="825" alt="Página 21 de 32: Estádio do Benfica" loading="lazy" decoding="async"><figcaption><span>21</span> Estádio do Benfica</figcaption></figure>
-    <figure class="pag" id="p22"><img src="img/22.webp" width="1467" height="825" alt="Página 22 de 32: Edifícios Fidelidade e Infinity" loading="lazy" decoding="async"><figcaption><span>22</span> Edifícios Fidelidade e Infinity</figcaption></figure>
-    <figure class="pag" id="p23"><img src="img/23.webp" width="1467" height="825" alt="Página 23 de 32: Ajitama Ramen Bistro" loading="lazy" decoding="async"><figcaption><span>23</span> Ajitama Ramen Bistro</figcaption></figure>
-    <figure class="pag" id="p24"><img src="img/24.webp" width="1467" height="825" alt="Página 24 de 32: Altice Labs — Paris" loading="lazy" decoding="async"><figcaption><span>24</span> Altice Labs — Paris</figcaption></figure>
-    <figure class="pag" id="p25"><img src="img/25.webp" width="1467" height="825" alt="Página 25 de 32: Sapo — Rock in Rio" loading="lazy" decoding="async"><figcaption><span>25</span> Sapo — Rock in Rio</figcaption></figure>
-    <figure class="pag" id="p26"><img src="img/26.webp" width="1467" height="825" alt="Página 26 de 32: Fonte Génesis — Setúbal" loading="lazy" decoding="async"><figcaption><span>26</span> Fonte Génesis — Setúbal</figcaption></figure>
-    <figure class="pag" id="p27"><img src="img/27.webp" width="1467" height="825" alt="Página 27 de 32: Fundação Vodafone" loading="lazy" decoding="async"><figcaption><span>27</span> Fundação Vodafone</figcaption></figure>
-    <figure class="pag" id="p28"><img src="img/28.webp" width="1467" height="825" alt="Página 28 de 32: Vimana — Eslovénia" loading="lazy" decoding="async"><figcaption><span>28</span> Vimana — Eslovénia</figcaption></figure>
-    <figure class="pag" id="p29"><img src="img/29.webp" width="1467" height="825" alt="Página 29 de 32: Mais trabalhos" loading="lazy" decoding="async"><figcaption><span>29</span> Mais trabalhos</figcaption></figure>
-    <figure class="pag" id="p30"><img src="img/30.webp" width="1467" height="825" alt="Página 30 de 32: Referências" loading="lazy" decoding="async"><figcaption><span>30</span> Referências</figcaption></figure>
-    <figure class="pag" id="p31"><img src="img/31.webp" width="1467" height="825" alt="Página 31 de 32: Habilitações e credenciais" loading="lazy" decoding="async"><figcaption><span>31</span> Habilitações e credenciais</figcaption></figure>
-    <figure class="pag" id="p32"><img src="img/32.webp" width="1467" height="825" alt="Página 32 de 32: Contacto" loading="lazy" decoding="async"><figcaption><span>32</span> Contacto</figcaption></figure>
-</div>
-</div></main>
-<section class="contacto" id="contacto"><div class="w">
-<div><h2>Vamos falar do seu projeto</h2>
-<p>Envie desenhos, fotografias ou especificações e indique quantidades, local e prazo pretendido, para analisarmos o projeto com a equipa técnica da 4x4.</p></div>
-<div><p>Ruben Venichand</p><p class="mail">rv@4x4mt.pt</p>
-<p>Rua Montinho da Cotovia, n.º 24, Pontes, 2910-137 Setúbal, Portugal</p>
-<a class="pdf" href="4x4-Multitrabalhos-Apresentacao.pdf" download>Descarregar a apresentação em PDF · 7,5 MB</a></div>
-</div></section>
-<footer><div class="w">4X4 Multitrabalhos de Construção Civil, Unipessoal, Lda. · NIPC 506439186</div></footer>
+<section class="contacto" id="contacto" aria-labelledby="t-contacto">
+<figure class="contacto-foto"><img src="img/equipa.webp" width="931" height="658" alt="A equipa da 4x4 Multitrabalhos, de pólo verde, reunida na oficina" loading="lazy" decoding="async"><figcaption class="legenda">A equipa da 4x4 Multitrabalhos.</figcaption></figure>
+<div class="w contacto-in"><div class="contacto-txt rv">
+<h2 id="t-contacto">Vamos falar do seu projeto</h2>
+<p>Envie desenhos, fotografias ou especificações e indique quantidades, local e prazo pretendido, para analisarmos o projeto com a equipa técnica da 4x4.</p>
+<address>
+<p class="nome">Ruben Venichand</p>
+<p><a class="mail" href="mailto:rv@4x4mt.pt?subject=Pedido%20de%20informa%C3%A7%C3%A3o%20ou%20or%C3%A7amento%20%C2%B7%204x4%20Multitrabalhos">rv@4x4mt.pt</a></p>
+<p class="morada">Rua Montinho da Cotovia, n.º 24, Pontes, <span class="nw">2910-137 Setúbal</span>, Portugal</p>
+</address>
+<p class="docs"><a class="pdf" href="4x4-Multitrabalhos-Apresentacao.pdf" download>Descarregar a apresentação em PDF&nbsp;·&nbsp;7,4&nbsp;MB</a><a class="pdf-abrir" href="4x4-Multitrabalhos-Apresentacao.pdf" target="_blank" rel="noopener">Abrir o PDF</a></p>
+</div></div>
+</section>
+</main>
+<footer class="rodape"><div class="w">4X4 Multitrabalhos de Construção Civil, Unipessoal, Lda.&nbsp;· <span class="nw">NIPC 506439186</span></div></footer>
+<dialog class="visor" id="visor" aria-labelledby="vtit">
+<div class="v-topo"><p class="v-tit" id="vtit" aria-live="polite"></p><button class="v-fechar" id="vfechar" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="square"/></svg></button></div>
+<div class="v-prog" aria-hidden="true"><i id="vprog"></i></div>
+<div class="v-palco" id="vpalco"><img id="vimg" alt="" width="1467" height="825" decoding="async"></div>
+<div class="v-base"><p class="v-dica" id="vdica"></p><button type="button" id="vant" aria-label="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" stroke="currentColor" stroke-width="2.6" fill="none"/></svg><span>Anterior</span></button><button type="button" class="v-amp" id="vamp" aria-pressed="false"><span>Ampliar</span></button><button type="button" id="vseg" aria-label="Página seguinte"><span>Seguinte</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" stroke="currentColor" stroke-width="2.6" fill="none"/></svg></button></div>
+</dialog>
 <script>
-(function(){var a=document.getElementById('voz'),b=document.getElementById('ouvir'),p=document.getElementById('prog'),d=document.getElementById('dur');
-function f(s){s=Math.round(s);return Math.floor(s/60)+' min '+String(s%60).padStart(2,'0')+' s'}
-a.addEventListener('loadedmetadata',function(){if(isFinite(a.duration))d.textContent='· '+f(a.duration)});
-b.addEventListener('click',function(){if(a.paused){a.play().catch(function(){})}else{a.pause()}});
-a.addEventListener('play',function(){b.setAttribute('aria-pressed','true');b.querySelector('span').textContent='Pausa'});
-a.addEventListener('pause',function(){b.setAttribute('aria-pressed','false');b.querySelector('span').textContent=a.currentTime>0&&!a.ended?'Continuar a ouvir':'Ouvir o resumo'});
-a.addEventListener('ended',function(){p.style.width='0';b.querySelector('span').textContent='Ouvir outra vez'});
-a.addEventListener('timeupdate',function(){if(a.duration)p.style.width=(100*a.currentTime/a.duration)+'%'});
+(function(){
+'use strict';
+var d=document;
+/* resumo em voz */
+var a=d.getElementById('voz'),b=d.getElementById('ouvir'),pr=d.getElementById('prog');
+function est(e){b.setAttribute('data-estado',e)}
+b.addEventListener('click',function(){if(a.paused){var p=a.play();if(p&&p.catch)p.catch(function(){})}else{a.pause()}});
+a.addEventListener('play',function(){b.setAttribute('aria-pressed','true');est('pausa')});
+a.addEventListener('pause',function(){b.setAttribute('aria-pressed','false');est(a.currentTime>0&&!a.ended?'continuar':'ouvir')});
+a.addEventListener('ended',function(){pr.style.width='0';est('outra')});
+a.addEventListener('timeupdate',function(){if(a.duration&&!a.ended)pr.style.width=(100*a.currentTime/a.duration)+'%'});
+
+/* blocos a entrar ao rolar */
+var rv=[].slice.call(d.querySelectorAll('.rv'));
+if('IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){var k=0;es.forEach(function(e){if(e.isIntersecting){e.target.style.setProperty('--d',Math.min(k++,8)*70+'ms');e.target.classList.add('visto');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px',threshold:.1});
+ rv.forEach(function(el){io.observe(el)});
+}else{rv.forEach(function(el){el.classList.add('visto')})}
+
+/* contagem do número */
+var c=d.querySelector('[data-conta]');
+if(c){var alvo=+c.getAttribute('data-conta'),suf=c.getAttribute('data-suf')||'',t0=0;c.textContent='0'+suf;
+ setTimeout(function(){requestAnimationFrame(function f(t){if(!t0)t0=t;var q=Math.min(1,(t-t0)/1500),e=1-Math.pow(1-q,3);c.textContent=Math.round(alvo*e)+suf;if(q<1)requestAnimationFrame(f)})},550)}
+
+/* visor das páginas */
+var tiles=[].slice.call(d.querySelectorAll('.pag'));
+var dlg=d.getElementById('visor');
+if(!dlg||typeof dlg.showModal!=='function')return;
+var pags=tiles.map(function(t){var n=t.getAttribute('data-n');return{n:n,t:t.getAttribute('data-t'),s:'img/'+n+'.webp',g:'img/grande/'+n+'.webp'}});
+var vimg=d.getElementById('vimg'),vtit=d.getElementById('vtit'),palco=d.getElementById('vpalco'),vprog=d.getElementById('vprog'),
+ bAnt=d.getElementById('vant'),bSeg=d.getElementById('vseg'),bAmp=d.getElementById('vamp'),bFec=d.getElementById('vfechar');
+var atual=0,amp=false,origem=null,cache={};
+function larguraNormal(){var cs=getComputedStyle(palco),pw=palco.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ph=palco.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);return Math.max(160,Math.floor(Math.min(pw,ph*16/9)))}
+function larguraAmp(){return Math.min(2200,Math.max(1100,Math.round(palco.clientWidth*2.6),Math.round(palco.clientHeight*16/9)))}
+var toque=window.matchMedia&&matchMedia('(pointer: coarse)').matches,vdica=d.getElementById('vdica');
+function dica(){vdica.textContent=amp?(toque?'Arraste para ler o resto da página.':'Arraste para ler o resto da página. Clique para reduzir.'):(toque?'Toque na página para a ampliar. Deslize para o lado para mudar de página.':'Clique na página para a ampliar. As setas do teclado mudam de página.')}
+function aplicaTam(){var w=amp?larguraAmp():larguraNormal();vimg.style.width=w+'px';vimg.sizes=w+'px'}
+function prepara(i){if(i<0||i>=pags.length||cache[i])return;var im=new Image();im.sizes=larguraNormal()+'px';im.srcset=pags[i].s+' 1467w, '+pags[i].g+' 2200w';im.src=pags[i].s;cache[i]=im}
+function mostra(i,dir){if(i<0||i>=pags.length)return;atual=i;if(amp)reduz();var p=pags[i];
+ vimg.classList.remove('entra-d','entra-e');void vimg.offsetWidth;
+ aplicaTam();vimg.srcset=p.s+' 1467w, '+p.g+' 2200w';vimg.src=p.s;vimg.alt='Página '+(+p.n)+' de 32: '+p.t;
+ if(dir)vimg.classList.add(dir>0?'entra-d':'entra-e');
+ vtit.innerHTML='';var bb=d.createElement('b');bb.textContent=p.n;vtit.appendChild(bb);vtit.appendChild(d.createTextNode(p.t));
+ var f=d.activeElement;bAnt.disabled=i===0;bSeg.disabled=i===pags.length-1;
+ if(f===bAnt&&bAnt.disabled)bSeg.focus();if(f===bSeg&&bSeg.disabled)bAnt.focus();
+ vprog.style.width=((i+1)/pags.length*100)+'%';prepara(i+1);prepara(i-1)}
+function amplia(fx,fy){amp=true;palco.classList.add('amp');aplicaTam();bAmp.querySelector('span').textContent='Reduzir';bAmp.setAttribute('aria-pressed','true');dica();
+ var w=larguraAmp(),h=w*9/16;palco.scrollLeft=Math.max(0,fx*w-palco.clientWidth/2);palco.scrollTop=Math.max(0,fy*h-palco.clientHeight/2)}
+function reduz(){amp=false;palco.classList.remove('amp','arrasta');palco.scrollLeft=0;palco.scrollTop=0;aplicaTam();bAmp.querySelector('span').textContent='Ampliar';bAmp.setAttribute('aria-pressed','false');dica()}
+function abre(i,el){origem=el;d.documentElement.classList.add('visor-aberto');dlg.showModal();dica();mostra(i,0)}
+tiles.forEach(function(t,i){t.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0)return;e.preventDefault();abre(i,t)})});
+bFec.addEventListener('click',function(){dlg.close()});
+bAnt.addEventListener('click',function(){mostra(atual-1,-1)});
+bSeg.addEventListener('click',function(){mostra(atual+1,1)});
+bAmp.addEventListener('click',function(){if(amp)reduz();else amplia(0,0)});
+dlg.addEventListener('close',function(){d.documentElement.classList.remove('visor-aberto');if(amp)reduz();if(origem)try{origem.focus({preventScroll:true})}catch(e){origem.focus()}});
+dlg.addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowRight'){e.preventDefault();mostra(atual+1,1)}else if(e.key==='ArrowLeft'){e.preventDefault();mostra(atual-1,-1)}
+ else if(e.key==='Home'){e.preventDefault();mostra(0,-1)}else if(e.key==='End'){e.preventDefault();mostra(pags.length-1,1)}});
+/* clique ou toque na página: amplia ou reduz; arrastar com o rato desloca */
+var arr=null,moveu=false;
+palco.addEventListener('pointerdown',function(e){if(!amp||e.pointerType!=='mouse'||e.button!==0)return;arr={x:e.clientX,y:e.clientY,l:palco.scrollLeft,t:palco.scrollTop};moveu=false;palco.classList.add('arrasta');e.preventDefault()});
+window.addEventListener('pointermove',function(e){if(!arr)return;var dx=e.clientX-arr.x,dy=e.clientY-arr.y;if(Math.abs(dx)+Math.abs(dy)>4)moveu=true;palco.scrollLeft=arr.l-dx;palco.scrollTop=arr.t-dy});
+window.addEventListener('pointerup',function(){if(arr){arr=null;palco.classList.remove('arrasta')}});
+palco.addEventListener('click',function(e){if(moveu){moveu=false;return}if(e.target!==vimg)return;
+ if(amp){reduz();return}var r=vimg.getBoundingClientRect();amplia(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)))});
+/* deslizar para passar de página */
+var tx=null;
+palco.addEventListener('touchstart',function(e){if(amp||e.touches.length!==1){tx=null;return}tx={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}},{passive:true});
+palco.addEventListener('touchend',function(e){if(!tx||amp)return;var t=e.changedTouches[0],dx=t.clientX-tx.x,dy=t.clientY-tx.y,dt=Date.now()-tx.t;tx=null;
+ if(window.visualViewport&&visualViewport.scale>1.05)return;
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4&&dt<900){if(dx<0)mostra(atual+1,1);else mostra(atual-1,-1)}},{passive:true});
+window.addEventListener('resize',function(){if(dlg.open)aplicaTam()});
 })();
 </script>
 </body>
