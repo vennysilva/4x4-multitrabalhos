@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>4x4 Multitrabalhos · Apresentação</title>
+<meta name="description" content="Engenharia, fabrico, manutenção e instalação. Apresentação da 4x4 Multitrabalhos, Setúbal.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--escuro:#0C110E;--escuro2:#18211B;--laranja:#F2711C;--verde:#8CC63F;--papel:#fff;--fundo:#F3F5F3;--linha:#D6DBD4;--texto:#1E2A22;--suave:#55625A}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--texto);font:400 17px/1.55 Barlow,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+header.topo{position:sticky;top:0;z-index:5;background:var(--escuro);color:#fff;border-bottom:3px solid var(--laranja)}
+header.topo .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+header.topo img{height:40px;width:auto;display:block}
+.ouvir{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 14px;border:0;border-radius:2px;background:var(--laranja);color:#111;font:600 16px/1 Barlow,sans-serif;cursor:pointer}
+.ouvir:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.ouvir svg{width:18px;height:18px;flex:none}
+.ouvir .pa{display:none}.ouvir[aria-pressed="true"] .pl{display:none}.ouvir[aria-pressed="true"] .pa{display:block}
+.ouvir small{font-weight:500;opacity:.75}
+.barra{height:3px;background:rgba(255,255,255,.12)}.barra i{display:block;height:100%;width:0;background:var(--verde)}
+.abre{background:var(--escuro);color:#fff;padding:clamp(28px,5vw,64px) 0 clamp(32px,5vw,56px)}
+.abre .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.abre h1{font:700 clamp(2.2rem,5.2vw,4.4rem)/.98 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.005em;margin:0 0 18px;text-wrap:balance}
+.abre h1 em{font-style:normal;color:var(--verde)}
+.abre p{margin:0 0 22px;max-width:34em;color:#D9E0DA}
+.abre .linha{font:600 13px/1.4 Barlow,sans-serif;letter-spacing:.14em;color:#AFC0B3;margin-bottom:14px}
+.abre figure{margin:0}.abre figure img{width:100%;height:auto;display:block;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.factos{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 26px;padding:0;list-style:none}
+.factos li{font-size:15px;color:#D9E0DA}.factos b{display:block;font:700 1.6rem/1 "Barlow Condensed",sans-serif;color:#fff}
+main{padding:clamp(28px,4vw,56px) 0}
+main h2{font:700 clamp(1.6rem,3vw,2.3rem)/1.05 "Barlow Condensed",sans-serif;margin:0 0 6px}
+main .lead{margin:0 0 24px;color:var(--suave)}
+.pags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+.pag{margin:0;background:var(--papel);border:1px solid var(--linha)}
+.pag img{display:block;width:100%;height:auto}
+.pag figcaption{padding:10px 14px;font-size:15px;border-top:1px solid var(--linha)}
+.pag figcaption span{font:700 15px/1 "Barlow Condensed",sans-serif;color:var(--laranja);margin-right:6px}
+.pag:first-child{grid-column:1/-1}
+.contacto{background:var(--escuro2);color:#fff;padding:clamp(32px,5vw,60px) 0}
+.contacto .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.contacto h2{font:700 clamp(1.7rem,3.4vw,2.6rem)/1 "Barlow Condensed",sans-serif;margin:0 0 12px}
+.contacto p{margin:0 0 12px;color:#D9E0DA;max-width:34em}
+.mail{font:600 clamp(1.2rem,2.4vw,1.5rem)/1.2 Barlow,sans-serif;color:#fff;user-select:all}
+.pdf{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #6E7C72;color:#fff;text-decoration:none;font-weight:600}
+.pdf:hover{border-color:var(--verde)}
+footer{background:var(--escuro);color:#AFC0B3;font-size:14px;padding:18px 0 calc(18px + env(safe-area-inset-bottom))}
+@media (max-width:820px){.abre .w,.contacto .w{grid-template-columns:1fr}.pags{grid-template-columns:1fr}header.topo img{height:32px}.ouvir small{display:none}}
+</style>
+</head>
+<body>
+<header class="topo"><div class="w"><img src="marca.png" alt="4x4 Multitrabalhos" width="360" height="180">
+<button class="ouvir" id="ouvir" type="button" aria-pressed="false" aria-controls="voz"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg><span>Ouvir o resumo</span> <small id="dur">· 1 min</small></button></div>
+<div class="barra" aria-hidden="true"><i id="prog"></i></div></header>
+<audio id="voz" src="narracao.mp3" preload="metadata"></audio>
+<section class="abre"><div class="w">
+<div>
+<h1>Engenharia, fabrico, manutenção e <em>instalação</em>.</h1>
+<p>Engenharia, oficina e obra numa só empresa. A mesma equipa acompanha cada trabalho, do levantamento técnico à montagem no local.</p>
+<ul class="factos"><li><b>20+</b>anos de atividade</li><li><b>Classe 4</b>alvará de obras públicas</li><li><b>PME Líder</b>IAPMEI, 2023</li></ul>
+</div>
+<figure><img src="img/02.webp" width="1467" height="825" alt="A equipa da 4x4 Multitrabalhos"></figure>
+</div></section>
+<main><div class="w">
+<h2>A apresentação</h2>
+<p class="lead">32 páginas, das capacidades da oficina aos projetos. Pode também descarregar o PDF no fim da página.</p>
+<div class="pags">
+    <figure class="pag" id="p01"><img src="img/01.webp" width="1467" height="825" alt="Página 1 de 32: Engenharia, fabrico, manutenção e instalação" decoding="async"><figcaption><span>01</span> Engenharia, fabrico, manutenção e instalação</figcaption></figure>
+    <figure class="pag" id="p02"><img src="img/02.webp" width="1467" height="825" alt="Página 2 de 32: A empresa" decoding="async"><figcaption><span>02</span> A empresa</figcaption></figure>
+    <figure class="pag" id="p03"><img src="img/03.webp" width="1467" height="825" alt="Página 3 de 32: Índice" loading="lazy" decoding="async"><figcaption><span>03</span> Índice</figcaption></figure>
+    <figure class="pag" id="p04"><img src="img/04.webp" width="1467" height="825" alt="Página 4 de 32: Como trabalhamos" loading="lazy" decoding="async"><figcaption><span>04</span> Como trabalhamos</figcaption></figure>
+    <figure class="pag" id="p05"><img src="img/05.webp" width="1467" height="825" alt="Página 5 de 32: Engenharia e prototipagem" loading="lazy" decoding="async"><figcaption><span>05</span> Engenharia e prototipagem</figcaption></figure>
+    <figure class="pag" id="p06"><img src="img/06.webp" width="1467" height="825" alt="Página 6 de 32: Corte laser e jato de água" loading="lazy" decoding="async"><figcaption><span>06</span> Corte laser e jato de água</figcaption></figure>
+    <figure class="pag" id="p07"><img src="img/07.webp" width="1467" height="825" alt="Página 7 de 32: Conformação e soldadura" loading="lazy" decoding="async"><figcaption><span>07</span> Conformação e soldadura</figcaption></figure>
+    <figure class="pag" id="p08"><img src="img/08.webp" width="1467" height="825" alt="Página 8 de 32: Acabamento de superfícies" loading="lazy" decoding="async"><figcaption><span>08</span> Acabamento de superfícies</figcaption></figure>
+    <figure class="pag" id="p09"><img src="img/09.webp" width="1467" height="825" alt="Página 9 de 32: Parque de equipamentos" loading="lazy" decoding="async"><figcaption><span>09</span> Parque de equipamentos</figcaption></figure>
+    <figure class="pag" id="p10"><img src="img/10.webp" width="1467" height="825" alt="Página 10 de 32: Manutenção industrial" loading="lazy" decoding="async"><figcaption><span>10</span> Manutenção industrial</figcaption></figure>
+    <figure class="pag" id="p11"><img src="img/11.webp" width="1467" height="825" alt="Página 11 de 32: Eletricidade e redes" loading="lazy" decoding="async"><figcaption><span>11</span> Eletricidade e redes</figcaption></figure>
+    <figure class="pag" id="p12"><img src="img/12.webp" width="1467" height="825" alt="Página 12 de 32: Construção e climatização" loading="lazy" decoding="async"><figcaption><span>12</span> Construção e climatização</figcaption></figure>
+    <figure class="pag" id="p13"><img src="img/13.webp" width="1467" height="825" alt="Página 13 de 32: Carpintaria e interiores" loading="lazy" decoding="async"><figcaption><span>13</span> Carpintaria e interiores</figcaption></figure>
+    <figure class="pag" id="p14"><img src="img/14.webp" width="1467" height="825" alt="Página 14 de 32: Stands e eventos" loading="lazy" decoding="async"><figcaption><span>14</span> Stands e eventos</figcaption></figure>
+    <figure class="pag" id="p15"><img src="img/15.webp" width="1467" height="825" alt="Página 15 de 32: Sinalética e espaço público" loading="lazy" decoding="async"><figcaption><span>15</span> Sinalética e espaço público</figcaption></figure>
+    <figure class="pag" id="p16"><img src="img/16.webp" width="1467" height="825" alt="Página 16 de 32: Modular e transportável" loading="lazy" decoding="async"><figcaption><span>16</span> Modular e transportável</figcaption></figure>
+    <figure class="pag" id="p17"><img src="img/17.webp" width="1467" height="825" alt="Página 17 de 32: LAUAK — corte de precisão" loading="lazy" decoding="async"><figcaption><span>17</span> LAUAK — corte de precisão</figcaption></figure>
+    <figure class="pag" id="p18"><img src="img/18.webp" width="1467" height="825" alt="Página 18 de 32: Lisnave — cais e picadeiros" loading="lazy" decoding="async"><figcaption><span>18</span> Lisnave — cais e picadeiros</figcaption></figure>
+    <figure class="pag" id="p19"><img src="img/19.webp" width="1467" height="825" alt="Página 19 de 32: Setor naval — fragata" loading="lazy" decoding="async"><figcaption><span>19</span> Setor naval — fragata</figcaption></figure>
+    <figure class="pag" id="p20"><img src="img/20.webp" width="1467" height="825" alt="Página 20 de 32: Setor naval — lancha de desembarque" loading="lazy" decoding="async"><figcaption><span>20</span> Setor naval — lancha de desembarque</figcaption></figure>
+    <figure class="pag" id="p21"><img src="img/21.webp" width="1467" height="825" alt="Página 21 de 32: Estádio do Benfica" loading="lazy" decoding="async"><figcaption><span>21</span> Estádio do Benfica</figcaption></figure>
+    <figure class="pag" id="p22"><img src="img/22.webp" width="1467" height="825" alt="Página 22 de 32: Edifícios Fidelidade e Infinity" loading="lazy" decoding="async"><figcaption><span>22</span> Edifícios Fidelidade e Infinity</figcaption></figure>
+    <figure class="pag" id="p23"><img src="img/23.webp" width="1467" height="825" alt="Página 23 de 32: Ajitama Ramen Bistro" loading="lazy" decoding="async"><figcaption><span>23</span> Ajitama Ramen Bistro</figcaption></figure>
+    <figure class="pag" id="p24"><img src="img/24.webp" width="1467" height="825" alt="Página 24 de 32: Altice Labs — Paris" loading="lazy" decoding="async"><figcaption><span>24</span> Altice Labs — Paris</figcaption></figure>
+    <figure class="pag" id="p25"><img src="img/25.webp" width="1467" height="825" alt="Página 25 de 32: Sapo — Rock in Rio" loading="lazy" decoding="async"><figcaption><span>25</span> Sapo — Rock in Rio</figcaption></figure>
+    <figure class="pag" id="p26"><img src="img/26.webp" width="1467" height="825" alt="Página 26 de 32: Fonte Génesis — Setúbal" loading="lazy" decoding="async"><figcaption><span>26</span> Fonte Génesis — Setúbal</figcaption></figure>
+    <figure class="pag" id="p27"><img src="img/27.webp" width="1467" height="825" alt="Página 27 de 32: Fundação Vodafone" loading="lazy" decoding="async"><figcaption><span>27</span> Fundação Vodafone</figcaption></figure>
+    <figure class="pag" id="p28"><img src="img/28.webp" width="1467" height="825" alt="Página 28 de 32: Vimana — Eslovénia" loading="lazy" decoding="async"><figcaption><span>28</span> Vimana — Eslovénia</figcaption></figure>
+    <figure class="pag" id="p29"><img src="img/29.webp" width="1467" height="825" alt="Página 29 de 32: Mais trabalhos" loading="lazy" decoding="async"><figcaption><span>29</span> Mais trabalhos</figcaption></figure>
+    <figure class="pag" id="p30"><img src="img/30.webp" width="1467" height="825" alt="Página 30 de 32: Referências" loading="lazy" decoding="async"><figcaption><span>30</span> Referências</figcaption></figure>
+    <figure class="pag" id="p31"><img src="img/31.webp" width="1467" height="825" alt="Página 31 de 32: Habilitações e credenciais" loading="lazy" decoding="async"><figcaption><span>31</span> Habilitações e credenciais</figcaption></figure>
+    <figure class="pag" id="p32"><img src="img/32.webp" width="1467" height="825" alt="Página 32 de 32: Contacto" loading="lazy" decoding="async"><figcaption><span>32</span> Contacto</figcaption></figure>
+</div>
+</div></main>
+<section class="contacto" id="contacto"><div class="w">
+<div><h2>Vamos falar do seu projeto</h2>
+<p>Envie desenhos, fotografias ou especificações e indique quantidades, local e prazo pretendido, para analisarmos o projeto com a equipa técnica da 4x4.</p></div>
+<div><p>Ruben Venichand</p><p class="mail">rv@4x4mt.pt</p>
+<p>Rua Montinho da Cotovia, n.º 24, Pontes, 2910-137 Setúbal, Portugal</p>
+<a class="pdf" href="4x4-Multitrabalhos-Apresentacao.pdf" download>Descarregar a apresentação em PDF · 7,5 MB</a></div>
+</div></section>
+<footer><div class="w">4X4 Multitrabalhos de Construção Civil, Unipessoal, Lda. · NIPC 506439186</div></footer>
+<script>
+(function(){var a=document.getElementById('voz'),b=document.getElementById('ouvir'),p=document.getElementById('prog'),d=document.getElementById('dur');
+function f(s){s=Math.round(s);return Math.floor(s/60)+' min '+String(s%60).padStart(2,'0')+' s'}
+a.addEventListener('loadedmetadata',function(){if(isFinite(a.duration))d.textContent='· '+f(a.duration)});
+b.addEventListener('click',function(){if(a.paused){a.play().catch(function(){})}else{a.pause()}});
+a.addEventListener('play',function(){b.setAttribute('aria-pressed','true');b.querySelector('span').textContent='Pausa'});
+a.addEventListener('pause',function(){b.setAttribute('aria-pressed','false');b.querySelector('span').textContent=a.currentTime>0&&!a.ended?'Continuar a ouvir':'Ouvir o resumo'});
+a.addEventListener('ended',function(){p.style.width='0';b.querySelector('span').textContent='Ouvir outra vez'});
+a.addEventListener('timeupdate',function(){if(a.duration)p.style.width=(100*a.currentTime/a.duration)+'%'});
+})();
+</script>
+</body>
+</html>
